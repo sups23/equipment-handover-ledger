@@ -1,0 +1,8 @@
+:root {font:110%/1.5 system-ui,sans-serif; color:#252c39; background:#faf9f6}
+* {box-sizing:border-box} body {margin:0} header,main {max-width:60rem; margin:auto; padding:1.4rem clamp(1rem,5vw,4rem)}
+header {border-bottom:2px solid #243c64; display:flex; justify-content:space-between; flex-wrap:wrap; gap:1em}
+header a {font-weight:bold} a,summary {color:#254977} h1 {font: bold clamp(2rem,6vw,3.6rem)/1 Georgia,serif}
+section, table {border:1px solid #bbc4cf; background:white; padding:1rem} form {margin-top:1rem} label {display:block; margin:.5rem 0}
+button,input,select {font:inherit; padding:.45rem; max-width:100%} button {background:#293f63; border:0; border-radius:.25rem; color:white; padding:.6rem 1.2rem; cursor:pointer}
+details {margin-top:1em} summary {cursor:pointer} th,td {padding:.4em .8em; text-align:left}
+:focus-visible {outline:3px solid #ab5500; outline-offset:3px} li {margin:.35em 0} small {display:block}
