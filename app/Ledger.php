@@ -88,7 +88,7 @@ final class Ledger
         $counts = [];
         foreach ($expected as $label => $quantity) {
             $value = $input[$label] ?? null;
-            abort_unless(is_scalar($value) && preg_match('/^(0|[1-9][0-9]{0,2})$/D', (string)$value), 422, 'Use whole counts from zero to 999.');
+            abort_unless((is_int($value) || is_string($value)) && preg_match('/^(0|[1-9][0-9]{0,2})$/D', (string)$value), 422, 'Use whole counts from zero to 999.');
             $counts[$label] = (int)$value;
         }
         return $counts;
