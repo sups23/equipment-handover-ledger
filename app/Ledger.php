@@ -9,8 +9,8 @@ final class Ledger
 {
     public static function member(): object
     {
-        $member = DB::table('members')->find(session('member_id'));
-        abort_unless($member, 403, 'Select a demo member.');
+        $member = Workspace::actor(Workspace::installation());
+        abort_unless($member, 403, 'Sign in to your club workspace.');
         return $member;
     }
 

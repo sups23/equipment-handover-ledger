@@ -22,3 +22,10 @@
 ## Commenting
 
 Explain ownership and transactional invariants next to the query or constraint that enforces them. Document why item history is snapshotted at checkout and why stale transitions are rejected. In tests, describe the real-world failure and assert its externally visible effects. Keep routine getters, forms and framework conventions self-explanatory. In review comments, identify the affected role, current state, attempted operation and expected evidence.
+
+## 4. Onboard the first pilot club
+
+- Split schema installation from demo seeding. Store a fixed mode and installation identifier in SQLite. Preserve prior demo data on setup and refuse to repurpose an existing database as a pilot. Verify a demo setup command against a pilot cannot recreate demo access.
+- Add operator-only CLI provisioning for a named club, custodian and borrower. Generate a separate credential for each member, persist its password hash, and issue both membership and credential in one transaction. Expose login/logout with form protection and throttle failed sign-ins.
+- Bind the session to its database installation. Derive role, borrower assignment and club from the server-side membership. Protect direct URLs and reject the demo identity endpoint in pilot mode. Test a foreign club, a logged-out borrower and an old session presented after a database change.
+- Provide a custodian form for a kit name and counted item lines. Validate labels and quantities before writing the kit. Use the established checkout snapshot and audit flow for that new kit. Verify in Chrome with separate custodian and borrower sign-ins, and keep real pilot feedback pending until a participant actually provides it.

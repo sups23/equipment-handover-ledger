@@ -13,3 +13,7 @@ A club custodian hands a camera kit to a borrower. Both need a record of what le
 ## Acceptance
 
 A borrower can review their checkout items and confirm once. A custodian can record the return against the original snapshot and resolve a discrepancy. The timeline preserves the original kit, counts, actor, time and reason through a catalogue change. A member of the second club cannot read or mutate the first club's loan. Target demonstration length is under three minutes after setup. A real pilot and resulting product changes require actual participants.
+
+## Supervised pilot release
+
+An operator creates a fresh club workspace and individual accounts locally. Each custodian can enter a kit's actual composition. The pilot database records its installation mode, and the browser session binds to that installation. The existing demo stays available separately. Acceptance covers password-based login, a custodian-created multi-item kit, confirmation by a distinct borrower and attributed audit events. Collect participant observations only after a real session.

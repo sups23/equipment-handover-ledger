@@ -23,6 +23,12 @@ CREATE TRIGGER IF NOT EXISTS immutable_events_update BEFORE UPDATE ON events
 BEGIN SELECT RAISE(ABORT,'Events are append-only'); END;
 CREATE TRIGGER IF NOT EXISTS immutable_events_delete BEFORE DELETE ON events
 BEGIN SELECT RAISE(ABORT,'Events are append-only'); END;
-INSERT OR IGNORE INTO clubs VALUES (1,'North Photo Club'),(2,'River Film Club');
-INSERT OR IGNORE INTO members VALUES (1,1,'Sam','custodian'),(2,1,'Ari','borrower'),(3,2,'Jules','custodian'),(4,2,'Lee','borrower');
-INSERT OR IGNORE INTO kits VALUES (1,1,'Field camera kit','{"Camera":1,"Battery":2}'),(2,2,'Interview kit','{"Recorder":1,"Cable":2}');
+CREATE TABLE IF NOT EXISTS installation (
+    id INTEGER PRIMARY KEY CHECK (id=1),
+    mode TEXT NOT NULL CHECK (mode IN ('demo','pilot')),
+    instance_key TEXT NOT NULL UNIQUE
+);
+CREATE TABLE IF NOT EXISTS credentials (
+    member_id INTEGER PRIMARY KEY REFERENCES members, username TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    password_hash TEXT NOT NULL
+);
